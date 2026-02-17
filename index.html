@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en" class="dark h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PromptArchitect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            animation: {
+              'fade-in': 'fadeIn 0.5s ease-out',
+              'fade-in-up': 'fadeInUp 0.5s ease-out',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              },
+              fadeInUp: {
+                '0%': { opacity: '0', transform: 'translateY(10px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+            },
+          },
+        },
+      }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      html, body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden; /* Global scrollbar hidden */
+        font-family: 'Inter', sans-serif;
+      }
+      
+      #root {
+        height: 100%;
+      }
+
+      body {
+        background-color: #f8fafc;
+        background-image: 
+          radial-gradient(circle at 50% -20%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+          radial-gradient(circle at 100% 0%, rgba(139, 92, 246, 0.05) 0%, transparent 40%);
+        color: #0f172a;
+      }
+
+      .dark body {
+        background-color: #020617;
+        background-image: 
+          radial-gradient(circle at 50% -20%, rgba(37, 99, 235, 0.2) 0%, transparent 50%),
+          radial-gradient(circle at 100% 0%, rgba(124, 58, 237, 0.15) 0%, transparent 40%),
+          radial-gradient(circle at 0% 30%, rgba(16, 185, 129, 0.1) 0%, transparent 40%);
+        color: #f1f5f9;
+      }
+
+      .scrollbar-custom::-webkit-scrollbar {
+        width: 5px;
+      }
+      .scrollbar-custom::-webkit-scrollbar-track {
+        background: transparent; 
+      }
+      .scrollbar-custom::-webkit-scrollbar-thumb {
+        background: rgba(148, 163, 184, 0.3); 
+        border-radius: 10px;
+      }
+      .dark .scrollbar-custom::-webkit-scrollbar-thumb {
+        background: rgba(71, 85, 105, 0.5); 
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./index.tsx"></script>
+  </body>
+</html>
